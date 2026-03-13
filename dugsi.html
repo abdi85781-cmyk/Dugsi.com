@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dugsi | Barashada Quraanka iyo Xadiiska</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lateef:wght@400;600;700&family=Scheherazade+New:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-teal: #0d3b38;
+            --teal: #1a5c55;
+            --teal-mid: #2d7a70;
+            --gold: #c9a227;
+            --gold-light: #e8c547;
+            --cream: #faf6ef;
+            --cream-dark: #f0e9d8;
+            --parchment: #e8dcc8;
+            --text-dark: #1a1209;
+            --text-mid: #3d2e10;
+            --text-soft: #6b5b3e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ── GEOMETRIC PATTERN OVERLAY ── */
+        .geo-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cdefs%3E%3Cpattern id='p' x='0' y='0' width='80' height='80' patternUnits='userSpaceOnUse'%3E%3Cpolygon points='40,5 75,25 75,55 40,75 5,55 5,25' fill='none' stroke='%23c9a22722' stroke-width='1'/%3E%3Cpolygon points='40,20 60,30 60,50 40,60 20,50 20,30' fill='none' stroke='%23c9a22714' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='3' fill='%23c9a22718'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='80' height='80' fill='url(%23p)'/%3E%3C/svg%3E");
+        }
+
+        /* ══════════════════════════════
+           HEADER / NAV
+        ══════════════════════════════ */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(13, 59, 56, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(201,162,39,0.25);
+            padding: 0 5%;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
+
+        .logo-emblem {
+            width: 44px;
+            height: 44px;
+            position: relative;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-arabic {
+            font-family: 'Scheherazade New', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+            letter-spacing: 0.04em;
+        }
+
+        .logo-latin {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.55);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        nav a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 4px;
+            letter-spacing: 0.04em;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 4px; left: 50%; right: 50%;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.25s ease;
+            border-radius: 1px;
+        }
+
+        nav a:hover { color: var(--gold-light); }
+        nav a:hover::after { left: 16px; right: 16px; }
+
+        /* ══════════════════════════════
+           HERO
+        ══════════════════════════════ */
+        .hero {
+            min-height: 100vh;
+            background: var(--deep-teal);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 70% 50%, rgba(45,122,112,0.35) 0%, transparent 65%),
+                radial-gradient(ellipse 50% 80% at 10% 80%, rgba(201,162,39,0.12) 0%, transparent 55%),
+                linear-gradient(160deg, #0a2e2b 0%, #0d3b38 40%, #0f3530 100%);
+        }
+
+        .hero-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.4;
+        }
+
+        /* Large decorative star/rosette SVG */
+        .hero-ornament {
+            position: absolute;
+            right: -80px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 680px;
+            height: 680px;
+            opacity: 0.07;
+            animation: slowRotate 90s linear infinite;
+        }
+
+        @keyframes slowRotate { to { transform: translateY(-50%) rotate(360deg); } }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 8%;
+            max-width: 760px;
+            animation: heroIn 1.2s cubic-bezier(0.22,1,0.36,1) both;
+        }
+
+        @keyframes heroIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-bismillah {
+            font-family: 'Scheherazade New', serif;
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            color: var(--gold);
+            letter-spacing: 0.08em;
+            margin-bottom: 20px;
+            display: block;
+            opacity: 0.9;
+        }
+
+        .hero-divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            margin: 18px 0 28px;
+        }
+
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            color: #fff;
+            line-height: 1.2;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 em {
+            color: var(--gold);
+            font-style: normal;
+        }
+
+        .hero p {
+            color: rgba(255,255,255,0.65);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            max-width: 520px;
+            margin-bottom: 40px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gold);
+            color: var(--deep-teal);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 24px rgba(201,162,39,0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 32px rgba(201,162,39,0.45);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            color: rgba(255,255,255,0.85);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 14px 28px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            margin-left: 14px;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 56px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .stat-num {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* ══════════════════════════════
+           SECTION BASE STYLES
+        ══════════════════════════════ */
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 28px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .section-title {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            color: var(--deep-teal);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            color: var(--text-soft);
+            font-size: 1rem;
+            line-height: 1.8;
+            max-width: 560px;
+        }
+
+        /* ══════════════════════════════
+           QURAN SECTION
+        ══════════════════════════════ */
+        #quran {
+            background: var(--cream);
+        }
+
+        .quran-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .suwar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 14px;
+        }
+
+        .surah-card {
+            background: white;
+            border: 1px solid var(--parchment);
+            border-radius: 8px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .surah-card::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: var(--gold);
+            transform: scaleY(0);
+            transition: transform 0.25s ease;
+        }
+
+        .surah-card:hover {
+            border-color: rgba(201,162,39,0.4);
+            box-shadow: 0 4px 20px rgba(13,59,56,0.08);
+            transform: translateX(4px);
+        }
+
+        .surah-card:hover::before { transform: scaleY(1); }
+
+        .surah-num {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            border-radius: 50%;
+            background: var(--deep-teal);
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .surah-info { flex: 1; min-width: 0; }
+
+        .surah-name-ar {
+            font-family: 'Scheherazade New', serif;
+            font-size: 1.1rem;
+            color: var(--teal);
+            line-height: 1.3;
+        }
+
+        .surah-name-so {
+            font-size: 0.78rem;
+            color: var(--text-soft);
+            margin-top: 2px;
+        }
+
+        .surah-ayaat {
+            font-size: 0.72rem;
+            color: rgba(201,162,39,0.8);
+            font-weight: 600;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        /* Show-more */
+        .show-more-area {
+            position: relative;
+            overflow: hidden;
+            max-height: 520px;
+            transition: max-height 0.6s ease;
+        }
+
+        .show-more-area.expanded { max-height: 9999px; }
+
+        .show-more-fade {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 120px;
+            background: linear-gradient(to bottom, transparent, var(--cream));
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 16px;
+            transition: opacity 0.3s;
+        }
+
+        .show-more-area.expanded .show-more-fade { opacity: 0; pointer-events: none; }
+
+        .btn-show-more {
+            background: white;
+            border: 1px solid var(--parchment);
+            color: var(--teal);
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-show-more:hover { border-color: var(--teal); }
+
+        .show-more-btn-outer {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        /* ══════════════════════════════
+           HADITH SECTION
+        ══════════════════════════════ */
+        #xadiis {
+            background: var(--deep-teal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #xadiis .geo-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.3;
+        }
+
+        #xadiis .section-title { color: var(--cream); }
+        #xadiis .section-sub { color: rgba(255,255,255,0.55); }
+
+        .hadith-featured {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hadith-card-main {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(201,162,39,0.2);
+            border-radius: 12px;
+            padding: 48px;
+            margin-top: 44px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hadith-quote-mark {
+            font-family: 'Amiri', serif;
+            font-size: 6rem;
+            color: var(--gold);
+            opacity: 0.15;
+            line-height: 0.6;
+            position: absolute;
+            top: 24px; left: 32px;
+        }
+
+        .hadith-arabic {
+            font-family: 'Scheherazade New', serif;
+            font-size: clamp(1.4rem, 2.5vw, 2rem);
+            color: var(--gold);
+            text-align: right;
+            direction: rtl;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            padding-right: 12px;
+        }
+
+        .hadith-translation {
+            color: rgba(255,255,255,0.75);
+            font-size: 1rem;
+            line-height: 1.9;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 20px;
+            font-style: italic;
+        }
+
+        .hadith-source {
+            margin-top: 16px;
+            font-size: 0.82rem;
+            color: var(--gold);
+            letter-spacing: 0.08em;
+            font-weight: 600;
+        }
+
+        .hadith-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+            margin-top: 40px;
+        }
+
+        .hadith-mini {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 8px;
+            padding: 24px;
+            transition: all 0.25s ease;
+        }
+
+        .hadith-mini:hover {
+            background: rgba(255,255,255,0.07);
+            border-color: rgba(201,162,39,0.25);
+        }
+
+        .hadith-mini-num {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            opacity: 0.5;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .hadith-mini p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            line-height: 1.75;
+        }
+
+        /* ══════════════════════════════
+           SCHOLARS (CULIMADA)
+        ══════════════════════════════ */
+        #culimada {
+            background: var(--cream-dark);
+        }
+
+        .scholars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 50px;
+        }
+
+        .scholar-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--parchment);
+            transition: all 0.3s ease;
+        }
+
+        .scholar-card:hover {
+            box-shadow: 0 12px 40px rgba(13,59,56,0.12);
+            transform: translateY(-4px);
+        }
+
+        .scholar-img-area {
+            background: var(--teal);
+            height: 200px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scholar-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            border: 3px solid rgba(201,162,39,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scholar-avatar svg { opacity: 0.7; }
+
+        .scholar-badge {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.4));
+            padding: 20px 20px 16px;
+        }
+
+        .scholar-name-ar {
+            font-family: 'Scheherazade New', serif;
+            font-size: 1.25rem;
+            color: var(--gold);
+        }
+
+        .scholar-body {
+            padding: 20px 22px 24px;
+        }
+
+        .scholar-name-so {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--deep-teal);
+            margin-bottom: 8px;
+        }
+
+        .scholar-desc {
+            font-size: 0.88rem;
+            color: var(--text-soft);
+            line-height: 1.75;
+        }
+
+        .scholar-tag {
+            display: inline-block;
+            background: rgba(13,59,56,0.07);
+            color: var(--teal);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 3px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-top: 12px;
+        }
+
+        /* ══════════════════════════════
+           LOCATIONS TABLE
+        ══════════════════════════════ */
+        #goobaha {
+            background: var(--cream);
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .location-card {
+            background: white;
+            border: 1px solid var(--parchment);
+            border-radius: 8px;
+            padding: 28px 24px;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .location-card:hover {
+            border-color: rgba(13,59,56,0.25);
+            box-shadow: 0 8px 30px rgba(13,59,56,0.08);
+        }
+
+        .location-city {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            color: var(--deep-teal);
+            margin-bottom: 6px;
+        }
+
+        .location-address {
+            font-size: 0.88rem;
+            color: var(--text-soft);
+            line-height: 1.7;
+            display: flex;
+            gap: 8px;
+        }
+
+        .location-dot {
+            width: 8px;
+            height: 8px;
+            min-width: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            margin-top: 7px;
+        }
+
+        .location-pin {
+            position: absolute;
+            top: 22px; right: 22px;
+            color: var(--gold);
+            opacity: 0.6;
+        }
+
+        /* ══════════════════════════════
+           FOOTER
+        ══════════════════════════════ */
+        footer {
+            background: var(--deep-teal);
+            color: rgba(255,255,255,0.5);
+            padding: 56px 8% 32px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand { }
+
+        .footer-brand .logo-arabic {
+            font-family: 'Scheherazade New', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand p {
+            font-size: 0.88rem;
+            line-height: 1.8;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            color: var(--gold);
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+        .footer-col ul li a:hover { color: var(--gold); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-bottom a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        /* ══════════════════════════════
+           SCROLL ANIMATION
+        ══════════════════════════════ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            nav { display: none; }
+            section { padding: 60px 5%; }
+            .hero-content { padding: 0 5%; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-stats { gap: 24px; flex-wrap: wrap; }
+            .hadith-card-main { padding: 28px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     HEADER
+══════════════════════════════════ -->
+<header>
+    <a href="#" class="logo">
+        <svg class="logo-emblem" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="22,3 40,12 40,32 22,41 4,32 4,12" fill="none" stroke="#c9a227" stroke-width="1.5"/>
+            <polygon points="22,9 35,15.5 35,28.5 22,35 9,28.5 9,15.5" fill="none" stroke="#c9a227" stroke-width="0.8" stroke-opacity="0.5"/>
+            <circle cx="22" cy="22" r="5" fill="none" stroke="#c9a227" stroke-width="1.5"/>
+            <circle cx="22" cy="22" r="2" fill="#c9a227"/>
+        </svg>
+        <div class="logo-text">
+            <span class="logo-arabic">دُقْسِي</span>
+            <span class="logo-latin">Dugsi · Islamic Learning</span>
+        </div>
+    </a>
+    <nav>
+        <a href="#quran">Quraanka</a>
+        <a href="#xadiis">Xadiiska</a>
+        <a href="#culimada">Culimada</a>
+        <a href="#goobaha">Goobaha</a>
+    </nav>
+</header>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section class="hero">
+    <div class="hero-bg"></div>
+
+    <!-- Large geometric star ornament -->
+    <svg class="hero-ornament" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g>
+            <polygon points="300,30 340,180 490,180 370,270 410,420 300,330 190,420 230,270 110,180 260,180" fill="none" stroke="white" stroke-width="1"/>
+            <polygon points="300,80 330,190 440,190 360,255 390,365 300,295 210,365 240,255 160,190 270,190" fill="none" stroke="white" stroke-width="0.5"/>
+            <circle cx="300" cy="300" r="200" fill="none" stroke="white" stroke-width="0.5"/>
+            <circle cx="300" cy="300" r="160" fill="none" stroke="white" stroke-width="0.3"/>
+            <circle cx="300" cy="300" r="120" fill="none" stroke="white" stroke-width="0.3"/>
+            <polygon points="300,100 500,300 300,500 100,300" fill="none" stroke="white" stroke-width="0.5"/>
+            <polygon points="300,130 470,300 300,470 130,300" fill="none" stroke="white" stroke-width="0.3"/>
+        </g>
+    </svg>
+
+    <div class="hero-content">
+        <span class="hero-bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span>
+        <div class="hero-divider"></div>
+        <h1>Ku Soo Dhowow<br><em>Dugsi</em> — Aqoonta Diin</h1>
+        <p>Baro Quraanka Kariimka ah, axadiista Nabiga (CSWS), iyo cilmiga Islaamka — af-Soomaali fudud oo cad. Goob waxbarasho loo sameeyo dhamaan da'yarta Soomaaliyeed.</p>
+        <div>
+            <a href="#quran" class="btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Hadda Bilow
+            </a>
+            <a href="#culimada" class="btn-outline">Culimada Diin</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-num">114</span>
+                <span class="stat-label">Suuradood</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">6,236</span>
+                <span class="stat-label">Aayaad</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">4+</span>
+                <span class="stat-label">Magaalooyin</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">∞</span>
+                <span class="stat-label">Ajirka Akhrisku</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     QURAN SECTION
+══════════════════════════════════ -->
+<section id="quran">
+    <div class="quran-header reveal">
+        <div>
+            <div class="section-label">Kitaabka Alle</div>
+            <h2 class="section-title">114-ka Suuradood ee<br>Quraanka Kariimka ah</h2>
+        </div>
+        <p class="section-sub">Dhammaan suuradaha waxaa laga heli karaa farsil Soomaali ah, codsi, iyo sharax kooban.</p>
+    </div>
+
+    <div class="show-more-area" id="suwarArea">
+        <div class="suwar-grid">
+            <!-- Suuradaha — 30 muujinaya -->
+            <a href="#" class="surah-card"><div class="surah-num">1</div><div class="surah-info"><div class="surah-name-ar">الفاتحة</div><div class="surah-name-so">Al-Faatixa</div></div><div class="surah-ayaat">7 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">2</div><div class="surah-info"><div class="surah-name-ar">البقرة</div><div class="surah-name-so">Al-Baqarah</div></div><div class="surah-ayaat">286 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">3</div><div class="surah-info"><div class="surah-name-ar">آل عمران</div><div class="surah-name-so">Aali-Cimraan</div></div><div class="surah-ayaat">200 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">4</div><div class="surah-info"><div class="surah-name-ar">النساء</div><div class="surah-name-so">An-Nisaa</div></div><div class="surah-ayaat">176 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">5</div><div class="surah-info"><div class="surah-name-ar">المائدة</div><div class="surah-name-so">Al-Maa'ida</div></div><div class="surah-ayaat">120 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">6</div><div class="surah-info"><div class="surah-name-ar">الأنعام</div><div class="surah-name-so">Al-An'aam</div></div><div class="surah-ayaat">165 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">7</div><div class="surah-info"><div class="surah-name-ar">الأعراف</div><div class="surah-name-so">Al-A'raaf</div></div><div class="surah-ayaat">206 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">8</div><div class="surah-info"><div class="surah-name-ar">الأنفال</div><div class="surah-name-so">Al-Anfaal</div></div><div class="surah-ayaat">75 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">9</div><div class="surah-info"><div class="surah-name-ar">التوبة</div><div class="surah-name-so">At-Tawba</div></div><div class="surah-ayaat">129 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">10</div><div class="surah-info"><div class="surah-name-ar">يونس</div><div class="surah-name-so">Yuunus</div></div><div class="surah-ayaat">109 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">11</div><div class="surah-info"><div class="surah-name-ar">هود</div><div class="surah-name-so">Huud</div></div><div class="surah-ayaat">123 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">12</div><div class="surah-info"><div class="surah-name-ar">يوسف</div><div class="surah-name-so">Yuusuf</div></div><div class="surah-ayaat">111 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">13</div><div class="surah-info"><div class="surah-name-ar">الرعد</div><div class="surah-name-so">Ar-Ra'd</div></div><div class="surah-ayaat">43 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">14</div><div class="surah-info"><div class="surah-name-ar">إبراهيم</div><div class="surah-name-so">Ibraahiim</div></div><div class="surah-ayaat">52 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">15</div><div class="surah-info"><div class="surah-name-ar">الحجر</div><div class="surah-name-so">Al-Xijr</div></div><div class="surah-ayaat">99 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">16</div><div class="surah-info"><div class="surah-name-ar">النحل</div><div class="surah-name-so">An-Naxl</div></div><div class="surah-ayaat">128 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">17</div><div class="surah-info"><div class="surah-name-ar">الإسراء</div><div class="surah-name-so">Al-Israa</div></div><div class="surah-ayaat">111 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">18</div><div class="surah-info"><div class="surah-name-ar">الكهف</div><div class="surah-name-so">Al-Kahf</div></div><div class="surah-ayaat">110 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">19</div><div class="surah-info"><div class="surah-name-ar">مريم</div><div class="surah-name-so">Maryam</div></div><div class="surah-ayaat">98 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">20</div><div class="surah-info"><div class="surah-name-ar">طه</div><div class="surah-name-so">Taa-Haa</div></div><div class="surah-ayaat">135 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">21</div><div class="surah-info"><div class="surah-name-ar">الأنبياء</div><div class="surah-name-so">Al-Anbiyaa</div></div><div class="surah-ayaat">112 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">22</div><div class="surah-info"><div class="surah-name-ar">الحج</div><div class="surah-name-so">Al-Xajj</div></div><div class="surah-ayaat">78 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">23</div><div class="surah-info"><div class="surah-name-ar">المؤمنون</div><div class="surah-name-so">Al-Mu'minuun</div></div><div class="surah-ayaat">118 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">24</div><div class="surah-info"><div class="surah-name-ar">النور</div><div class="surah-name-so">An-Nuur</div></div><div class="surah-ayaat">64 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">36</div><div class="surah-info"><div class="surah-name-ar">يس</div><div class="surah-name-so">Yaa-Siin</div></div><div class="surah-ayaat">83 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">55</div><div class="surah-info"><div class="surah-name-ar">الرحمن</div><div class="surah-name-so">Ar-Raxmaan</div></div><div class="surah-ayaat">78 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">67</div><div class="surah-info"><div class="surah-name-ar">الملك</div><div class="surah-name-so">Al-Mulk</div></div><div class="surah-ayaat">30 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">112</div><div class="surah-info"><div class="surah-name-ar">الإخلاص</div><div class="surah-name-so">Al-Ixlaas</div></div><div class="surah-ayaat">4 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">113</div><div class="surah-info"><div class="surah-name-ar">الفلق</div><div class="surah-name-so">Al-Falaq</div></div><div class="surah-ayaat">5 aayad</div></a>
+            <a href="#" class="surah-card"><div class="surah-num">114</div><div class="surah-info"><div class="surah-name-ar">الناس</div><div class="surah-name-so">An-Naas</div></div><div class="surah-ayaat">6 aayad</div></a>
+        </div>
+        <div class="show-more-fade">
+            <button class="btn-show-more" onclick="expandSuwar()">Dhamaan 114 Suuradood Arag ↓</button>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     HADITH SECTION
+══════════════════════════════════ -->
+<section id="xadiis">
+    <div class="geo-pattern"></div>
+    <div class="hadith-featured">
+        <div class="reveal">
+            <div class="section-label" style="color: var(--gold);">Hadiyada Nabiga (CSWS)</div>
+            <h2 class="section-title">Axadiista & Xigmadda</h2>
+            <p class="section-sub">Erayada Nabiga Muxammad (CSW) ee ay soo gudbiyeen saaxiibada — turjuman af-Soomaali ah.</p>
+        </div>
+
+        <div class="hadith-card-main reveal">
+            <div class="hadith-quote-mark">"</div>
+            <div class="hadith-arabic">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</div>
+            <div class="hadith-translation">
+                "Barashadda cilmiga waa waajib ku ah every Muslimkii iyo Muslimaad."
+            </div>
+            <div class="hadith-source">— Sunan Ibn Maajah · Xadiis Saxiix ah</div>
+        </div>
+
+        <div class="hadith-grid">
+            <div class="hadith-mini reveal">
+                <div class="hadith-mini-num">01</div>
+                <p><strong style="color:rgba(255,255,255,0.85)">Niyyada:</strong> "Barashu waxaad ku falanqeysid cilmigu waxa kuu waxtar leh, u niyso Alle."</p>
+            </div>
+            <div class="hadith-mini reveal">
+                <div class="hadith-mini-num">02</div>
+                <p><strong style="color:rgba(255,255,255,0.85)">Akhlaaqda:</strong> "Ugu dhow dadka Nabiga waa kuwa ugu fiican akhlaaqda." — Bukhaari</p>
+            </div>
+            <div class="hadith-mini reveal">
+                <div class="hadith-mini-num">03</div>
+                <p><strong style="color:rgba(255,255,255,0.85)">Sabarta:</strong> "Cilmigu wuxuu yimaadaa samir, xoolaha ayaa xoolaha lagu samiraa."</p>
+            </div>
+            <div class="hadith-mini reveal">
+                <div class="hadith-mini-num">04</div>
+                <p><strong style="color:rgba(255,255,255,0.85)">Duruusta Culimada:</strong> Shiikh Mustafe Xaaji Ismaaciil: Cilmiga xadiiska iyo akhlaaqda.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SCHOLARS
+══════════════════════════════════ -->
+<section id="culimada">
+    <div class="reveal">
+        <div class="section-label">Aqoonta Diinta</div>
+        <h2 class="section-title">Culimada Caanka ah</h2>
+        <p class="section-sub">Baaro duruusta ay bixiyaan culimada ugu horreeya Soomaaliya — live iyo duubis.</p>
+    </div>
+
+    <div class="scholars-grid">
+        <div class="scholar-card reveal">
+            <div class="scholar-img-area" style="background: linear-gradient(135deg, #1a5c55, #0d3b38);">
+                <div class="scholar-avatar">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                        <circle cx="24" cy="18" r="10" stroke="white" stroke-width="2"/>
+                        <path d="M8 42c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="white" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="scholar-badge">
+                    <div class="scholar-name-ar">الشيخ مصطفى</div>
+                </div>
+            </div>
+            <div class="scholar-body">
+                <div class="scholar-name-so">Sh. Mustafe Xaaji Ismaaciil</div>
+                <p class="scholar-desc">Xadiiska iyo Fiqiga — 20+ sanadood barashada diinta. Wuxuu ka tirsan yahay culimada ugu caansan Muqdisho.</p>
+                <span class="scholar-tag">Xadiis · Fiqh</span>
+            </div>
+        </div>
+
+        <div class="scholar-card reveal">
+            <div class="scholar-img-area" style="background: linear-gradient(135deg, #3a2a0a, #5c440f);">
+                <div class="scholar-avatar">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                        <circle cx="24" cy="18" r="10" stroke="white" stroke-width="2"/>
+                        <path d="M8 42c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="white" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="scholar-badge">
+                    <div class="scholar-name-ar">الشيخ عبدالله</div>
+                </div>
+            </div>
+            <div class="scholar-body">
+                <div class="scholar-name-so">Sh. Cabdullaahi Cali Maxamed</div>
+                <p class="scholar-desc">Tafsiirka Quraanka iyo Culuumta Islaamka. Waxbarashada Hargeysa iyo dibadda.</p>
+                <span class="scholar-tag">Tafsiir · Caqiido</span>
+            </div>
+        </div>
+
+        <div class="scholar-card reveal">
+            <div class="scholar-img-area" style="background: linear-gradient(135deg, #0d2b4a, #1a4a7a);">
+                <div class="scholar-avatar">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                        <circle cx="24" cy="18" r="10" stroke="white" stroke-width="2"/>
+                        <path d="M8 42c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="white" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="scholar-badge">
+                    <div class="scholar-name-ar">الشيخ إبراهيم</div>
+                </div>
+            </div>
+            <div class="scholar-body">
+                <div class="scholar-name-so">Sh. Ibraahiim Nuur Maxamed</div>
+                <p class="scholar-desc">Luuqadda Carabiga iyo Naxwaha — ka soo jeeda Garowe, hadda waxbariye Islaamka.</p>
+                <span class="scholar-tag">Carabi · Naxwe</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     LOCATIONS
+══════════════════════════════════ -->
+<section id="goobaha">
+    <div class="reveal">
+        <div class="section-label">Soomaaliya Oo Dhan</div>
+        <h2 class="section-title">Xarumaha Dugsi ee<br>Dalka Oo Dhan</h2>
+        <p class="section-sub">Noo soo xidid goobtaada ugu dhow si aad u bilaabto barashada Quraanka.</p>
+    </div>
+
+    <div class="locations-grid">
+        <div class="location-card reveal">
+            <div class="location-pin">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="location-city">Muqdisho</div>
+            <div class="location-address">
+                <div class="location-dot"></div>
+                <span>Degmada Hodan, Agagaarka Tarabuunka</span>
+            </div>
+        </div>
+
+        <div class="location-card reveal">
+            <div class="location-pin">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="location-city">Hargeysa</div>
+            <div class="location-address">
+                <div class="location-dot"></div>
+                <span>Masjid Jaamac, Bartamaha Magaalada</span>
+            </div>
+        </div>
+
+        <div class="location-card reveal">
+            <div class="location-pin">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="location-city">Garowe</div>
+            <div class="location-address">
+                <div class="location-dot"></div>
+                <span>Agagaarka Madaxtooyada Puntland</span>
+            </div>
+        </div>
+
+        <div class="location-card reveal">
+            <div class="location-pin">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="location-city">Kismaayo</div>
+            <div class="location-address">
+                <div class="location-dot"></div>
+                <span>Xaafadda Calanley, Koonfurta</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <span class="logo-arabic">دُقْسِي</span>
+            <p>Dugsi waa goobtii waxbarashada ee diinta Islaamka — loo sameeyo dhamaan Soomaalida. Waxaan ku raacnaa Quraanka iyo Sunnada Nabiga (CSWS).</p>
+        </div>
+        <div class="footer-col">
+            <h4>Waxbarashada</h4>
+            <ul>
+                <li><a href="#quran">Quraanka Kariimka</a></li>
+                <li><a href="#xadiis">Axadiista</a></li>
+                <li><a href="#culimada">Duruusta Culimada</a></li>
+                <li><a href="#">Qaaciidada</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Dugsi</h4>
+            <ul>
+                <li><a href="#goobaha">Goobaha</a></li>
+                <li><a href="#">Naga Soo Xidid</a></li>
+                <li><a href="#">Qorasho</a></li>
+                <li><a href="#">Faahfaahin Dheeraad</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>بِسْمِ اللَّهِ — &copy; 2024 Dugsi. Dhamaan xuquuqdu waa dhowran tahay.</span>
+        <span>La sameeyey <a href="#">Jacayl & Iimaanka</a></span>
+    </div>
+</footer>
+
+<script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                setTimeout(() => e.target.classList.add('visible'), i * 80);
+                obs.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => obs.observe(el));
+
+    // Expand Suwar grid
+    function expandSuwar() {
+        document.getElementById('suwarArea').classList.add('expanded');
+    }
+
+    // Smooth header shrink on scroll
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 60) {
+            header.style.height = '60px';
+            header.style.background = 'rgba(13,59,56,0.98)';
+        } else {
+            header.style.height = '72px';
+            header.style.background = 'rgba(13,59,56,0.96)';
+        }
+    });
+</script>
+
+</body>
+</html>
